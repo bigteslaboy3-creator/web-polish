@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Services — WebPolish</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── PAGE HERO ── */
+.page-hero {
+  padding: 10rem 5vw 6rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.page-hero .tag { margin-bottom: 2rem; }
+.page-hero h1 { margin-bottom: 2rem; max-width: 760px; }
+.page-hero .lead {
+  font-size: 1.1rem;
+  color: var(--ink2);
+  max-width: 540px;
+  line-height: 1.85;
+}
+
+/* ── SERVICE DETAIL ── */
+.services-detail { padding: 7rem 0; }
+.service-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 5rem;
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+.service-row:first-child { padding-top: 0; }
+.service-meta {}
+.service-meta .num {
+  font-family: var(--serif);
+  font-size: 5rem;
+  font-weight: 300;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border);
+  display: block;
+  margin-bottom: 1.5rem;
+}
+.service-meta h2 {
+  font-family: var(--serif);
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.service-meta .duration {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.service-meta .duration::before {
+  content: '';
+  display: block;
+  width: 16px; height: 1px;
+  background: var(--muted);
+}
+.service-body {}
+.service-body > p {
+  font-size: 1rem;
+  color: var(--ink2);
+  line-height: 1.85;
+  margin-bottom: 2rem;
+}
+.service-checklist {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+.service-checklist li {
+  font-size: 0.9rem;
+  color: var(--ink2);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+.service-checklist li::before {
+  content: '✓';
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+/* ── TOOLS SECTION ── */
+.tools-section {
+  padding: 7rem 0;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.tools-inner {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 5rem;
+  align-items: start;
+}
+.tools-left h2 { margin-bottom: 1.5rem; }
+.tools-left p { font-size: 0.95rem; color: var(--ink2); line-height: 1.8; }
+.tools-right {}
+.tool-category { margin-bottom: 2.5rem; }
+.tool-cat-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+.tool-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.tool-pill {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--ink2);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 0.45rem 1rem;
+  border-radius: 100px;
+  transition: all 0.2s;
+}
+.tool-pill:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* ── PRICING BAND ── */
+.pricing-band { padding: 7rem 0; }
+.pricing-header { text-align: center; margin-bottom: 5rem; }
+.pricing-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.pricing-card {
+  background: var(--bg);
+  padding: 3rem 2.5rem;
+  position: relative;
+  transition: background 0.2s;
+}
+.pricing-card.featured {
+  background: var(--ink);
+  color: var(--bg);
+}
+.pricing-card:hover:not(.featured) { background: var(--bg2); }
+.pricing-type {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.pricing-card.featured .pricing-type { color: rgba(247,244,239,0.4); }
+.pricing-price {
+  font-family: var(--serif);
+  font-size: 3rem;
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.pricing-period { font-size: 0.85rem; color: var(--muted); margin-bottom: 2rem; }
+.pricing-card.featured .pricing-period { color: rgba(247,244,239,0.5); }
+.pricing-features { list-style: none; margin-bottom: 2.5rem; }
+.pricing-features li {
+  font-size: 0.88rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink2);
+}
+.pricing-card.featured .pricing-features li { border-color: rgba(247,244,239,0.08); color: rgba(247,244,239,0.7); }
+.pricing-features li::before { content: '—'; font-family: var(--mono); font-size: 0.65rem; color: var(--accent); }
+.featured-badge {
+  position: absolute;
+  top: -1px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 1rem;
+  border-radius: 0 0 4px 4px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .service-row { grid-template-columns: 1fr; gap: 2rem; }
+  .tools-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .pricing-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .service-checklist { grid-template-columns: 1fr; }
+  .pricing-card { padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor cursor-dot" style="position:fixed;top:0;left:0;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)"></div>
+<div class="cursor cursor-ring" style="position:fixed;top:0;left:0;width:36px;height:36px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.6;transition:all 0.18s cubic-bezier(0.16,1,0.3,1)"></div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><span></span>WebPolish</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="process.html">Process</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Hire Me →</a>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-nav">
+  <a href="index.html">Home</a><a href="services.html">Services</a>
+  <a href="process.html">Process</a><a href="contact.html">Contact</a>
+  <a href="contact.html" class="cta-mobile">Hire Me →</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="tag reveal">Services</div>
+    <h1 class="display-xl reveal reveal-delay-1">Every detail.<br/><em>Every device.</em></h1>
+    <p class="lead reveal reveal-delay-2">Six focused service areas that cover everything standing between your site and a confident launch.</p>
+  </div>
+</div>
+
+<!-- SERVICES DETAIL -->
+<section class="services-detail">
+  <div class="container">
+
+    <div class="service-row reveal">
+      <div class="service-meta">
+        <span class="num">01</span>
+        <h2>Visual Polish</h2>
+        <div class="duration">1–2 days</div>
+      </div>
+      <div class="service-body">
+        <p>Spacing inconsistencies, font hierarchy issues, colour mismatches, misaligned elements across breakpoints — I catch the things that make visitors feel something is off, even when they can't name it. The result is a site that looks intentional at every viewport.</p>
+        <ul class="service-checklist">
+          <li>Spacing & layout consistency audit</li>
+          <li>Typography scale & hierarchy review</li>
+          <li>Colour contrast & brand alignment</li>
+          <li>Component consistency check</li>
+          <li>Cross-browser visual regression</li>
+          <li>Animation & transition tuning</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-row reveal">
+      <div class="service-meta">
+        <span class="num">02</span>
+        <h2>Performance Tune-Up</h2>
+        <div class="duration">1–3 days</div>
+      </div>
+      <div class="service-body">
+        <p>Lighthouse audits, image optimisation, lazy loading, render-blocking cleanup, and Core Web Vitals analysis. I push your score from "acceptable" to genuinely fast — the kind of fast that users and Google both notice.</p>
+        <ul class="service-checklist">
+          <li>Google Lighthouse full audit</li>
+          <li>Core Web Vitals (LCP, FID, CLS)</li>
+          <li>Image compression & WebP conversion</li>
+          <li>Lazy loading implementation</li>
+          <li>Render-blocking resource cleanup</li>
+          <li>Caching & CDN configuration</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-row reveal">
+      <div class="service-meta">
+        <span class="num">03</span>
+        <h2>Responsive Fixes</h2>
+        <div class="duration">1–2 days</div>
+      </div>
+      <div class="service-body">
+        <p>Broken layouts at 375px, overflowing text, misaligned grids on tablet. I test across real device sizes — not just browser resize — and fix every breakpoint properly, with clean media queries rather than quick overrides.</p>
+        <ul class="service-checklist">
+          <li>320px to 4K viewport testing</li>
+          <li>Real device testing (iOS + Android)</li>
+          <li>Touch target size compliance</li>
+          <li>Navigation usability on mobile</li>
+          <li>Form usability on small screens</li>
+          <li>Horizontal scroll elimination</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-row reveal">
+      <div class="service-meta">
+        <span class="num">04</span>
+        <h2>Bug Hunting</h2>
+        <div class="duration">1–3 days</div>
+      </div>
+      <div class="service-body">
+        <p>That iOS Safari glitch, the form that silently fails, the button nobody clicks, the script that errors in Firefox. I audit, reproduce in isolation, and patch edge cases with clean, commented code that explains what the fix does and why.</p>
+        <ul class="service-checklist">
+          <li>JavaScript console error audit</li>
+          <li>Form submission & validation checks</li>
+          <li>iOS Safari specific fixes</li>
+          <li>Firefox & Edge compatibility</li>
+          <li>CTA & interaction testing</li>
+          <li>404 & broken link sweep</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-row reveal">
+      <div class="service-meta">
+        <span class="num">05</span>
+        <h2>Accessibility & SEO</h2>
+        <div class="duration">1–2 days</div>
+      </div>
+      <div class="service-body">
+        <p>Alt texts, heading hierarchy, ARIA labels, Open Graph tags, structured data, keyboard navigation — the invisible layer that helps both search engines and real people find and use your site with confidence.</p>
+        <ul class="service-checklist">
+          <li>WCAG 2.1 AA compliance check</li>
+          <li>Alt text audit & implementation</li>
+          <li>Heading structure review</li>
+          <li>Keyboard navigation testing</li>
+          <li>Meta tags & Open Graph audit</li>
+          <li>Structured data (JSON-LD)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-row reveal">
+      <div class="service-meta">
+        <span class="num">06</span>
+        <h2>Handoff & Docs</h2>
+        <div class="duration">Included</div>
+      </div>
+      <div class="service-body">
+        <p>Every change I make is documented in plain English. I leave your codebase in better shape than I found it — with inline comments, a change log, and a brief walkthrough video — so you can maintain it confidently after we're done.</p>
+        <ul class="service-checklist">
+          <li>Inline code comments</li>
+          <li>Change log with reasoning</li>
+          <li>Walkthrough video recording</li>
+          <li>Git commit history (if applicable)</li>
+          <li>Recommendations for next steps</li>
+          <li>30-day follow-up availability</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools-section">
+  <div class="container">
+    <div class="tools-inner">
+      <div class="tools-left">
+        <span class="tag reveal">My toolkit</span>
+        <h2 class="display-md reveal reveal-delay-1" style="margin-top:1.2rem">The right tools<br/>for every layer.</h2>
+        <p class="reveal reveal-delay-2" style="margin-top:1.5rem">I don't guess. Every audit is backed by the same tools used in enterprise QA pipelines, applied with a freelancer's personal attention.</p>
+      </div>
+      <div class="tools-right">
+        <div class="tool-category reveal">
+          <div class="tool-cat-label">Performance & Speed</div>
+          <div class="tool-list">
+            <span class="tool-pill">Google Lighthouse</span>
+            <span class="tool-pill">PageSpeed Insights</span>
+            <span class="tool-pill">WebPageTest</span>
+            <span class="tool-pill">GTmetrix</span>
+            <span class="tool-pill">Chrome DevTools</span>
+          </div>
+        </div>
+        <div class="tool-category reveal reveal-delay-1">
+          <div class="tool-cat-label">Accessibility</div>
+          <div class="tool-list">
+            <span class="tool-pill">axe DevTools</span>
+            <span class="tool-pill">WAVE</span>
+            <span class="tool-pill">VoiceOver</span>
+            <span class="tool-pill">NVDA</span>
+          </div>
+        </div>
+        <div class="tool-category reveal reveal-delay-2">
+          <div class="tool-cat-label">Responsive & Cross-Browser</div>
+          <div class="tool-list">
+            <span class="tool-pill">BrowserStack</span>
+            <span class="tool-pill">Responsively App</span>
+            <span class="tool-pill">Real iOS Device</span>
+            <span class="tool-pill">Real Android Device</span>
+          </div>
+        </div>
+        <div class="tool-category reveal reveal-delay-3">
+          <div class="tool-cat-label">SEO & Debugging</div>
+          <div class="tool-list">
+            <span class="tool-pill">Screaming Frog</span>
+            <span class="tool-pill">Sentry</span>
+            <span class="tool-pill">VS Code</span>
+            <span class="tool-pill">Git / GitHub</span>
+            <span class="tool-pill">Figma (Inspect)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-band">
+  <div class="container">
+    <div class="pricing-header">
+      <span class="tag reveal">Investment</span>
+      <h2 class="display-lg reveal reveal-delay-1" style="margin-top:1.5rem">Transparent pricing.<br/><em>No surprises.</em></h2>
+    </div>
+    <div class="pricing-cards reveal">
+      <div class="pricing-card">
+        <div class="pricing-type">Quick Fix</div>
+        <div class="pricing-price">$299</div>
+        <div class="pricing-period">flat rate</div>
+        <ul class="pricing-features">
+          <li>Single-issue audit & fix</li>
+          <li>1 browser / device focus</li>
+          <li>48h turnaround</li>
+          <li>Documented change notes</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline" style="width:100%;justify-content:center">Get started →</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="featured-badge">Most Popular</div>
+        <div class="pricing-type">Full Polish</div>
+        <div class="pricing-price">$799</div>
+        <div class="pricing-period">per project</div>
+        <ul class="pricing-features">
+          <li>Complete site audit & report</li>
+          <li>Up to 15 agreed fixes</li>
+          <li>5-day delivery</li>
+          <li>Cross-browser QA included</li>
+          <li>Accessibility & SEO sweep</li>
+          <li>Walkthrough video</li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary" style="width:100%;justify-content:center">Hire Me →</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-type">Monthly Retainer</div>
+        <div class="pricing-price">$599</div>
+        <div class="pricing-period">per month</div>
+        <ul class="pricing-features">
+          <li>Ongoing site monitoring</li>
+          <li>Up to 20 fix hours/month</li>
+          <li>Priority turnaround</li>
+          <li>Performance reports</li>
+        </ul>
+        <a href="contact.html" class="btn btn-outline" style="width:100%;justify-content:center">Let's talk →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo"><span style="background:var(--accent2)"></span>WebPolish</a>
+      <p>Last-mile website polish and launch preparation. Based remotely. Available worldwide.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Find me</h4>
+      <ul>
+        <li><a href="#">Freelancer Profile</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="contact.html">hello@webpolish.dev</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 WebPolish — All rights reserved</p>
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

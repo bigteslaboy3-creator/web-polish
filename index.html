@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>WebPolish — Launch-Ready Web Specialist</title>
+<meta name="description" content="Last-mile website polish, debugging and performance optimisation. I get your site launch-ready."/>
+<link rel="stylesheet" href="style.css">
+<style>
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 5rem;
+  overflow: hidden;
+}
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 5vw 4rem 5vw;
+  position: relative;
+}
+.hero-left::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border) 30%, var(--border) 70%, transparent);
+}
+.hero-eyebrow { margin-bottom: 2rem; }
+.hero h1 { margin-bottom: 2rem; }
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--ink2);
+  max-width: 420px;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+}
+.hero-cta-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 4rem;
+}
+.hero-stats {
+  display: flex;
+  gap: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.stat-item {}
+.stat-num {
+  font-family: var(--serif);
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+  display: block;
+}
+.stat-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.3rem;
+  display: block;
+}
+
+/* ── HERO RIGHT (visual panel) ── */
+.hero-right {
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 4rem;
+}
+.hero-right-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 30%, rgba(232,68,10,0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(232,68,10,0.08) 0%, transparent 60%);
+}
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(247,244,239,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247,244,239,0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+.hero-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(247,244,239,0.04);
+  border: 1px solid rgba(247,244,239,0.1);
+  border-radius: 4px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(8px);
+}
+.hero-card-title {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(247,244,239,0.4);
+  margin-bottom: 0.8rem;
+}
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+.score-label {
+  font-size: 0.82rem;
+  color: rgba(247,244,239,0.65);
+  font-family: var(--sans);
+  min-width: 100px;
+}
+.score-bar {
+  flex: 1;
+  height: 4px;
+  background: rgba(247,244,239,0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.score-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 2px;
+  animation: fillBar 1.4s var(--ease) forwards;
+  transform-origin: left;
+}
+@keyframes fillBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.score-val {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--accent2);
+  min-width: 32px;
+  text-align: right;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(247,244,239,0.4);
+  position: relative;
+  z-index: 1;
+}
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{ opacity: 1; } 50%{ opacity: 0.4; } }
+
+/* ── MARQUEE ── */
+.marquee-section {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+  overflow: hidden;
+  background: var(--bg2);
+}
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 24s linear infinite;
+}
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0 3rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.marquee-item .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── ABOUT STRIP ── */
+.about-strip {
+  padding: 7rem 0;
+}
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 6rem;
+  align-items: center;
+}
+.about-label { margin-bottom: 2rem; }
+.about-big {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.about-right {}
+.about-right p {
+  font-size: 1rem;
+  color: var(--ink2);
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+}
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+.about-tag {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--ink2);
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.9rem;
+  border-radius: 100px;
+  transition: all 0.2s;
+}
+.about-tag:hover { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+
+/* ── SERVICES PREVIEW ── */
+.services-section { padding: 7rem 0; background: var(--ink); color: var(--bg); }
+.services-header { margin-bottom: 5rem; }
+.services-header .tag { color: var(--accent2); }
+.services-header .tag::before { background: var(--accent2); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(247,244,239,0.08);
+}
+.service-item {
+  padding: 3rem 2.5rem;
+  border-right: 1px solid rgba(247,244,239,0.08);
+  border-bottom: 1px solid rgba(247,244,239,0.08);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.service-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+.service-item:hover { background: rgba(247,244,239,0.03); }
+.service-item:hover::before { transform: scaleX(1); }
+.service-item:last-child,
+.service-item:nth-child(3n) { border-right: none; }
+.service-num {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: rgba(247,244,239,0.25);
+  margin-bottom: 1.8rem;
+}
+.service-icon {
+  width: 40px; height: 40px;
+  border: 1px solid rgba(247,244,239,0.15);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+.service-item h3 {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--bg);
+  margin-bottom: 0.8rem;
+  line-height: 1.2;
+}
+.service-item p {
+  font-size: 0.88rem;
+  color: rgba(247,244,239,0.5);
+  line-height: 1.75;
+}
+
+/* ── PROCESS TEASER ── */
+.process-section { padding: 7rem 0; }
+.process-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 8rem;
+  align-items: start;
+}
+.process-left { position: sticky; top: 8rem; }
+.process-left .display-lg { margin-bottom: 2rem; }
+.process-left p { color: var(--ink2); line-height: 1.8; margin-bottom: 2rem; }
+
+.process-steps { display: flex; flex-direction: column; }
+.process-step {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 1.5rem;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.process-step:hover { padding-left: 1rem; transition: padding 0.3s var(--ease), background 0.2s; }
+.step-num-big {
+  font-family: var(--serif);
+  font-size: 2.2rem;
+  font-weight: 300;
+  color: var(--border);
+  line-height: 1;
+  margin-top: 0.2rem;
+  -webkit-text-stroke: 1px var(--ink2);
+  color: transparent;
+  transition: color 0.2s;
+}
+.process-step:hover .step-num-big { -webkit-text-stroke-color: var(--accent); }
+.step-content h3 {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin-bottom: 0.5rem;
+}
+.step-content p { font-size: 0.88rem; color: var(--ink2); line-height: 1.75; }
+
+/* ── CTA BAND ── */
+.cta-band {
+  background: var(--accent);
+  padding: 6rem 5vw;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-band::before {
+  content: 'LAUNCH';
+  position: absolute;
+  font-family: var(--serif);
+  font-size: clamp(8rem, 18vw, 18rem);
+  font-weight: 700;
+  color: rgba(0,0,0,0.06);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: -0.04em;
+}
+.cta-band .tag { color: rgba(255,255,255,0.6); }
+.cta-band .tag::before { background: rgba(255,255,255,0.6); }
+.cta-band h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 1.5rem 0 2.5rem;
+}
+.cta-band .btn-white {
+  background: var(--white);
+  color: var(--accent);
+}
+.cta-band .btn-white:hover { background: var(--ink); color: var(--white); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left::after { display: none; }
+  .hero-right { min-height: 420px; }
+  .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .service-item:nth-child(2) { border-right: none; }
+  .service-item:nth-child(3) { border-right: 1px solid rgba(247,244,239,0.08); }
+  .service-item:nth-child(4n) { border-right: none; }
+  .process-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .process-left { position: static; }
+}
+@media (max-width: 640px) {
+  .hero-left { padding: 3rem 5vw; }
+  .hero-right { padding: 2.5rem 5vw; min-height: 340px; }
+  .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-item { border-right: none !important; }
+  .hero-cta-row { flex-direction: column; }
+  .hero-cta-row .btn { text-align: center; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor cursor-dot" style="position:fixed;top:0;left:0;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)"></div>
+<div class="cursor cursor-ring" style="position:fixed;top:0;left:0;width:36px;height:36px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.6;transition:all 0.18s cubic-bezier(0.16,1,0.3,1)"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><span></span>WebPolish</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="process.html">Process</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Hire Me →</a>
+  <button class="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="process.html">Process</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="cta-mobile">Hire Me →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow reveal">
+      <span class="tag">Available for Freelance</span>
+    </div>
+    <h1 class="display-xl reveal reveal-delay-1">
+      Your site,<br/><em>finally</em><br/><span class="accent-text">launch-ready.</span>
+    </h1>
+    <p class="hero-sub reveal reveal-delay-2">
+      I specialise in the final mile — polishing what's almost-right so your site looks sharp, loads fast, and just <em>works</em> everywhere.
+    </p>
+    <div class="hero-cta-row reveal reveal-delay-3">
+      <a href="contact.html" class="btn btn-primary">Start a project <span class="arrow">→</span></a>
+      <a href="services.html" class="btn btn-outline">See services</a>
+    </div>
+    <div class="hero-stats reveal reveal-delay-4">
+      <div class="stat-item">
+        <span class="stat-num" data-count="48" data-suffix="h">0h</span>
+        <span class="stat-label">Avg. audit time</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-count="90" data-suffix="+">0</span>
+        <span class="stat-label">Lighthouse target</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num" data-count="5" data-suffix="d">0d</span>
+        <span class="stat-label">Typical project</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-grid-bg"></div>
+
+    <div class="hero-card">
+      <div class="hero-card-title">Lighthouse Score — Before & After</div>
+      <div class="score-row">
+        <span class="score-label">Performance</span>
+        <div class="score-bar"><div class="score-fill" style="width:91%"></div></div>
+        <span class="score-val">91</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label">Accessibility</span>
+        <div class="score-bar"><div class="score-fill" style="width:96%;animation-delay:0.2s"></div></div>
+        <span class="score-val">96</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label">Best Practices</span>
+        <div class="score-bar"><div class="score-fill" style="width:100%;animation-delay:0.4s"></div></div>
+        <span class="score-val">100</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label">SEO</span>
+        <div class="score-bar"><div class="score-fill" style="width:98%;animation-delay:0.6s"></div></div>
+        <span class="score-val">98</span>
+      </div>
+    </div>
+
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Currently accepting projects
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Performance Audit <span class="dot"></span></span>
+    <span class="marquee-item">Mobile Responsiveness <span class="dot"></span></span>
+    <span class="marquee-item">Accessibility (WCAG) <span class="dot"></span></span>
+    <span class="marquee-item">SEO Cleanup <span class="dot"></span></span>
+    <span class="marquee-item">Cross-Browser QA <span class="dot"></span></span>
+    <span class="marquee-item">Bug Hunting <span class="dot"></span></span>
+    <span class="marquee-item">UX Polish <span class="dot"></span></span>
+    <span class="marquee-item">Lighthouse Optimisation <span class="dot"></span></span>
+    <span class="marquee-item">Clean Code Handoff <span class="dot"></span></span>
+    <span class="marquee-item">Performance Audit <span class="dot"></span></span>
+    <span class="marquee-item">Mobile Responsiveness <span class="dot"></span></span>
+    <span class="marquee-item">Accessibility (WCAG) <span class="dot"></span></span>
+    <span class="marquee-item">SEO Cleanup <span class="dot"></span></span>
+    <span class="marquee-item">Cross-Browser QA <span class="dot"></span></span>
+    <span class="marquee-item">Bug Hunting <span class="dot"></span></span>
+    <span class="marquee-item">UX Polish <span class="dot"></span></span>
+    <span class="marquee-item">Lighthouse Optimisation <span class="dot"></span></span>
+    <span class="marquee-item">Clean Code Handoff <span class="dot"></span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-strip">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-left">
+        <div class="about-label reveal"><span class="tag">Who I am</span></div>
+        <h2 class="about-big reveal reveal-delay-1">
+          Detail-obsessed.<br/>Results-driven.<br/><em>Quietly excellent.</em>
+        </h2>
+      </div>
+      <div class="about-right">
+        <p class="reveal">
+          I'm a freelance web specialist focused entirely on the last mile — the gap between a site that <em>exists</em> and a site that's genuinely ready to launch. You've done the hard work. I tighten what remains.
+        </p>
+        <p class="reveal reveal-delay-1">
+          My approach starts with a full audit before I touch a single line of code. You receive a prioritised findings doc, we align on scope, and then I implement clean, commented changes your team can understand long after handoff.
+        </p>
+        <div class="about-tags reveal reveal-delay-2">
+          <span class="about-tag">HTML / CSS</span>
+          <span class="about-tag">JavaScript</span>
+          <span class="about-tag">Webflow</span>
+          <span class="about-tag">WordPress</span>
+          <span class="about-tag">React</span>
+          <span class="about-tag">Performance</span>
+          <span class="about-tag">SEO</span>
+          <span class="about-tag">Accessibility</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- SERVICES PREVIEW -->
+<section class="services-section">
+  <div class="container">
+    <div class="services-header">
+      <div class="reveal"><span class="tag">What I fix</span></div>
+      <h2 class="display-lg reveal reveal-delay-1" style="color:var(--bg);margin-top:1.5rem">Every layer,<br/><em>every device.</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-item reveal">
+        <div class="service-num">01</div>
+        <div class="service-icon">✦</div>
+        <h3>Visual Polish</h3>
+        <p>Spacing inconsistencies, font hierarchy issues, colour mismatches. I catch what makes visitors sense something is off, even when they can't name it.</p>
+      </div>
+      <div class="service-item reveal reveal-delay-1">
+        <div class="service-num">02</div>
+        <div class="service-icon">⚡</div>
+        <h3>Performance</h3>
+        <p>Lighthouse audits, image optimisation, lazy loading, render-blocking cleanup. I push your score from acceptable to genuinely fast.</p>
+      </div>
+      <div class="service-item reveal reveal-delay-2">
+        <div class="service-num">03</div>
+        <div class="service-icon">📱</div>
+        <h3>Responsive Fixes</h3>
+        <p>Broken layouts at 375px, overflowing text, misaligned grids on tablet. I test across real device sizes and fix every breakpoint properly.</p>
+      </div>
+      <div class="service-item reveal reveal-delay-1">
+        <div class="service-num">04</div>
+        <div class="service-icon">🔍</div>
+        <h3>Bug Hunting</h3>
+        <p>That iOS Safari glitch, the form that silently fails, the button nobody clicks. I audit, reproduce, and patch edge cases with clean, commented code.</p>
+      </div>
+      <div class="service-item reveal reveal-delay-2">
+        <div class="service-num">05</div>
+        <div class="service-icon">♿</div>
+        <h3>Accessibility & SEO</h3>
+        <p>Alt texts, heading hierarchy, Open Graph tags, keyboard navigation. The invisible layer that helps both search engines and real people.</p>
+      </div>
+      <div class="service-item reveal reveal-delay-3">
+        <div class="service-num">06</div>
+        <div class="service-icon">📄</div>
+        <h3>Handoff & Docs</h3>
+        <p>Every change is documented. I leave your codebase in better shape than I found it so you can maintain it confidently after we finish.</p>
+      </div>
+    </div>
+    <div style="margin-top:3rem;text-align:center" class="reveal">
+      <a href="services.html" class="btn btn-outline" style="color:rgba(247,244,239,0.7);border-color:rgba(247,244,239,0.15)">View all services <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS TEASER -->
+<section class="process-section">
+  <div class="container">
+    <div class="process-inner">
+      <div class="process-left">
+        <span class="tag reveal">How it works</span>
+        <h2 class="display-lg reveal reveal-delay-1" style="margin-top:1.5rem">From credentials<br/>to launch<br/><em>in days.</em></h2>
+        <p class="reveal reveal-delay-2" style="margin-top:2rem">No surprises. No scope creep. A clear, documented process from day one.</p>
+        <a href="process.html" class="btn btn-ghost reveal reveal-delay-3" style="margin-top:1.5rem">See full process <span class="arrow">→</span></a>
+      </div>
+      <div class="process-steps">
+        <div class="process-step reveal">
+          <div class="step-num-big">01</div>
+          <div class="step-content">
+            <h3>Full Audit — Day 1</h3>
+            <p>I review the codebase and live site end-to-end, then send you a prioritised findings document — critical to nice-to-have — before touching anything.</p>
+          </div>
+        </div>
+        <div class="process-step reveal reveal-delay-1">
+          <div class="step-num-big">02</div>
+          <div class="step-content">
+            <h3>Agree Scope</h3>
+            <p>You pick what to fix from my list. I give you a clear estimate per item and a timeline. You stay in full control of every decision.</p>
+          </div>
+        </div>
+        <div class="process-step reveal reveal-delay-2">
+          <div class="step-num-big">03</div>
+          <div class="step-content">
+            <h3>Implement — Days 2–4</h3>
+            <p>Clean, well-commented changes built so your team can read, extend, and maintain them long after handoff. No black boxes.</p>
+          </div>
+        </div>
+        <div class="process-step reveal reveal-delay-3">
+          <div class="step-num-big">04</div>
+          <div class="step-content">
+            <h3>QA & Walkthrough — Day 5</h3>
+            <p>Full cross-browser and device testing, plus a short walkthrough video showing exactly what changed, where, and why.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <span class="tag reveal">Let's work together</span>
+  <h2 class="reveal reveal-delay-1">Ready to ship something<br/>you're <em>proud of?</em></h2>
+  <a href="contact.html" class="btn btn-white reveal reveal-delay-2" style="background:var(--white);color:var(--accent);font-size:0.82rem;padding:1.1rem 2.4rem">Get a free assessment →</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo"><span style="background:var(--accent2)"></span>WebPolish</a>
+      <p>Last-mile website polish and launch preparation. Based remotely. Available worldwide.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Find me</h4>
+      <ul>
+        <li><a href="#">Freelancer Profile</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="contact.html">hello@webpolish.dev</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 WebPolish — All rights reserved</p>
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

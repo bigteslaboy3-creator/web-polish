@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Process — WebPolish</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.page-hero {
+  padding: 10rem 5vw 6rem;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.page-hero .tag { margin-bottom: 2rem; }
+.page-hero h1 { margin-bottom: 2rem; max-width: 760px; }
+.page-hero .lead { font-size: 1.1rem; color: var(--ink2); max-width: 540px; line-height: 1.85; }
+
+/* ── TIMELINE ── */
+.timeline-section { padding: 8rem 0; }
+.timeline { position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 2.5rem;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border) 5%, var(--border) 95%, transparent);
+}
+.timeline-item {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 3rem;
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.timeline-item:last-child { border-bottom: none; }
+.timeline-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 0.3rem;
+}
+.marker-circle {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: all 0.3s;
+  position: relative;
+  z-index: 1;
+}
+.timeline-item:hover .marker-circle {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
+}
+.timeline-content {}
+.timeline-day {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.8rem;
+}
+.timeline-content h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+  font-weight: 400;
+  margin-bottom: 1.2rem;
+  line-height: 1.2;
+}
+.timeline-content > p {
+  font-size: 1rem;
+  color: var(--ink2);
+  line-height: 1.85;
+  max-width: 620px;
+  margin-bottom: 2rem;
+}
+.detail-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.detail-card {
+  background: var(--bg2);
+  padding: 1.5rem;
+  transition: background 0.2s;
+}
+.detail-card:hover { background: var(--bg); }
+.detail-card-label {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+.detail-card p {
+  font-size: 0.85rem;
+  color: var(--ink2);
+  line-height: 1.7;
+}
+
+/* ── WHAT YOU GET ── */
+.deliverables-section {
+  padding: 7rem 0;
+  background: var(--ink);
+  color: var(--bg);
+}
+.deliverables-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+.deliverables-left {}
+.deliverables-left .tag { color: var(--accent2); }
+.deliverables-left .tag::before { background: var(--accent2); }
+.deliverables-left h2 { color: var(--bg); margin-top: 1.5rem; margin-bottom: 2rem; }
+.deliverables-left p { font-size: 0.95rem; color: rgba(247,244,239,0.6); line-height: 1.85; }
+.deliverables-list { list-style: none; margin-top: 2rem; }
+.deliverables-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid rgba(247,244,239,0.07);
+  font-size: 0.9rem;
+  color: rgba(247,244,239,0.7);
+  line-height: 1.6;
+}
+.deliverables-list li .check {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: rgba(232,68,10,0.15);
+  border: 1px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  color: var(--accent2);
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.deliverables-right {}
+.audit-doc {
+  background: rgba(247,244,239,0.03);
+  border: 1px solid rgba(247,244,239,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.doc-header {
+  background: rgba(247,244,239,0.05);
+  border-bottom: 1px solid rgba(247,244,239,0.08);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.doc-dot { width: 10px; height: 10px; border-radius: 50%; }
+.doc-title { font-family: var(--mono); font-size: 0.68rem; color: rgba(247,244,239,0.4); margin-left: auto; }
+.doc-body { padding: 1.5rem; }
+.doc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(247,244,239,0.06);
+  font-size: 0.82rem;
+}
+.doc-row:last-child { border-bottom: none; }
+.doc-issue { color: rgba(247,244,239,0.65); }
+.doc-badge {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 2px;
+}
+.badge-critical { background: rgba(232,68,10,0.2); color: var(--accent2); }
+.badge-medium { background: rgba(234,179,8,0.15); color: #fbbf24; }
+.badge-low { background: rgba(74,222,128,0.12); color: #4ade80; }
+
+/* ── FAQ ── */
+.faq-section { padding: 7rem 0; }
+.faq-inner { max-width: 760px; margin: 0 auto; }
+.faq-header { text-align: center; margin-bottom: 4rem; }
+.faq-item {
+  border-bottom: 1px solid var(--border);
+}
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 0;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--ink);
+  text-align: left;
+  transition: color 0.2s;
+}
+.faq-q:hover { color: var(--accent); }
+.faq-icon { font-size: 1.2rem; transition: transform 0.3s var(--ease); flex-shrink: 0; }
+.faq-item.open .faq-icon { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.45s var(--ease);
+}
+.faq-item.open .faq-a { max-height: 300px; }
+.faq-a p {
+  font-size: 0.92rem;
+  color: var(--ink2);
+  line-height: 1.85;
+  padding-bottom: 1.5rem;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .timeline::before { left: 1.8rem; }
+  .timeline-item { grid-template-columns: 4.5rem 1fr; gap: 1.5rem; }
+  .deliverables-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .detail-cards { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .timeline-item { grid-template-columns: 1fr; }
+  .timeline::before { display: none; }
+  .timeline-marker { flex-direction: row; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor cursor-dot" style="position:fixed;top:0;left:0;width:8px;height:8px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)"></div>
+<div class="cursor cursor-ring" style="position:fixed;top:0;left:0;width:36px;height:36px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.6;transition:all 0.18s cubic-bezier(0.16,1,0.3,1)"></div>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><span></span>WebPolish</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="process.html" class="active">Process</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Hire Me →</a>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-nav">
+  <a href="index.html">Home</a><a href="services.html">Services</a>
+  <a href="process.html">Process</a><a href="contact.html">Contact</a>
+  <a href="contact.html" class="cta-mobile">Hire Me →</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="tag reveal">How it works</div>
+    <h1 class="display-xl reveal reveal-delay-1">From credentials<br/>to launch<br/><em>in 5 days.</em></h1>
+    <p class="lead reveal reveal-delay-2">A transparent, documented process that keeps you in control at every step — with no surprises and no scope creep.</p>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="container">
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-marker">
+          <div class="marker-circle">01</div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-day">Day 1 — Audit</div>
+          <h2>Full Site Review & Findings Report</h2>
+          <p>As soon as credentials are shared, I conduct a comprehensive end-to-end audit of your codebase and live site. I document every issue I find — categorised by severity — and deliver a structured findings report before touching a single line of code. No surprises, no hidden work.</p>
+          <div class="detail-cards">
+            <div class="detail-card">
+              <div class="detail-card-label">What I check</div>
+              <p>Performance, visual consistency, responsiveness, accessibility, SEO structure, console errors, and broken interactions.</p>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-label">What you receive</div>
+              <p>A prioritised findings doc with critical → medium → nice-to-have issues, each with a clear description and fix estimate.</p>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-label">Your role</div>
+              <p>Review the list and approve or deprioritise any items. You stay fully in control of scope and cost.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-marker">
+          <div class="marker-circle">02</div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-day">Day 1–2 — Scope</div>
+          <h2>Agree Scope & Timeline</h2>
+          <p>Based on your review of the findings doc, we align on exactly what to fix. I provide a per-item effort estimate so you can make informed trade-offs. Only once we've both confirmed the agreed scope do I begin any implementation work.</p>
+          <div class="detail-cards">
+            <div class="detail-card">
+              <div class="detail-card-label">Flexibility</div>
+              <p>You can add or remove items from scope at this stage. Anything we agree on is what gets done — nothing more.</p>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-label">Transparency</div>
+              <p>Clear per-item estimates mean no billing surprises. The scope doc becomes the contract.</p>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-label">Timeline</div>
+              <p>We agree a firm delivery date based on scope complexity — typically 3–5 business days from scope sign-off.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-marker">
+          <div class="marker-circle">03</div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-day">Days 2–4 — Build</div>
+          <h2>Implement Agreed Changes</h2>
+          <p>Clean, well-commented code changes — built so your team can read, understand, extend, and maintain them long after I've finished. Every change is committed with a descriptive message explaining what was done and why, not just what.</p>
+          <div class="detail-cards">
+            <div class="detail-card">
+              <div class="detail-card-label">Code quality</div>
+              <p>No hacks, no overrides stacked on overrides. Changes are made at the right level of abstraction.</p>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-label">Comments</div>
+              <p>Every non-obvious change includes inline comments that future maintainers will genuinely appreciate.</p>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-label">Check-ins</div>
+              <p>Daily async updates so you're never wondering where things stand. Async first, calls if needed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-marker">
+          <div class="marker-circle">04</div>
+        </div>
+        <div class="timeline-content">
+          <div class="timeline-day">Day 5 — QA & Handoff</div>
+          <h2>Final QA & Walkthrough</h2>
+          <p>A complete cross-browser and device testing pass across everything in scope, followed by a short walkthrough video showing exactly what changed, where, and why. The video is yours to keep as documentation for future team members.</p>
+          <div class="detail-cards">
+            <div class="detail-card">
+              <div class="detail-card-label">QA covers</div>
+              <p>Chrome, Safari, Firefox, Edge. iOS and Android real devices. 320px to 1920px+ viewports.</p>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-label">Walkthrough video</div>
+              <p>Screen-recorded explanation of every change, delivered as an MP4 or Loom link.</p>
+            </div>
+            <div class="detail-card">
+              <div class="detail-card-label">After handoff</div>
+              <p>30 days of follow-up availability for questions about anything in the work delivered.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section class="deliverables-section">
+  <div class="container">
+    <div class="deliverables-inner">
+      <div class="deliverables-left">
+        <span class="tag">Deliverables</span>
+        <h2 class="display-md">What lands<br/>in your inbox.</h2>
+        <p>Every project ends with a complete handoff package — not just fixed code, but everything you need to understand and maintain it going forward.</p>
+        <ul class="deliverables-list">
+          <li><div class="check">✓</div>Prioritised audit report (PDF & shared doc)</li>
+          <li><div class="check">✓</div>Commented, production-ready code changes</li>
+          <li><div class="check">✓</div>Git commit history with descriptive messages</li>
+          <li><div class="check">✓</div>Cross-browser QA results summary</li>
+          <li><div class="check">✓</div>Walkthrough video recording</li>
+          <li><div class="check">✓</div>Before/after Lighthouse scores</li>
+          <li><div class="check">✓</div>30-day follow-up availability</li>
+        </ul>
+      </div>
+      <div class="deliverables-right">
+        <div class="audit-doc">
+          <div class="doc-header">
+            <div class="doc-dot" style="background:#ff5f57"></div>
+            <div class="doc-dot" style="background:#febc2e"></div>
+            <div class="doc-dot" style="background:#28c840"></div>
+            <div class="doc-title">audit-report.md</div>
+          </div>
+          <div class="doc-body">
+            <div style="font-family:var(--mono);font-size:0.65rem;color:rgba(247,244,239,0.3);margin-bottom:1rem;letter-spacing:0.1em;text-transform:uppercase">Priority / Issue / Effort</div>
+            <div class="doc-row">
+              <span class="doc-issue">No viewport meta on /checkout</span>
+              <span class="doc-badge badge-critical">Critical · 30m</span>
+            </div>
+            <div class="doc-row">
+              <span class="doc-issue">LCP image not preloaded</span>
+              <span class="doc-badge badge-critical">Critical · 1h</span>
+            </div>
+            <div class="doc-row">
+              <span class="doc-issue">Nav z-index conflict on iOS Safari</span>
+              <span class="doc-badge badge-medium">Medium · 45m</span>
+            </div>
+            <div class="doc-row">
+              <span class="doc-issue">Missing alt text on 14 images</span>
+              <span class="doc-badge badge-medium">Medium · 1h</span>
+            </div>
+            <div class="doc-row">
+              <span class="doc-issue">Unused CSS (38kb)</span>
+              <span class="doc-badge badge-low">Low · 2h</span>
+            </div>
+            <div class="doc-row">
+              <span class="doc-issue">Open Graph image missing</span>
+              <span class="doc-badge badge-low">Low · 20m</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="container">
+    <div class="faq-inner">
+      <div class="faq-header">
+        <span class="tag reveal">FAQ</span>
+        <h2 class="display-md reveal reveal-delay-1" style="margin-top:1.2rem">Common questions.</h2>
+      </div>
+
+      <div class="faq-item reveal">
+        <button class="faq-q">
+          How long does the audit take before you send findings?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Typically within 24 hours of receiving credentials, often same day. The findings report is always delivered before any implementation begins — that's a non-negotiable part of how I work.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">
+          What if you find more issues than expected?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Everything I find goes in the report, but only the items you approve go into scope. If I find something significant mid-implementation, I flag it and we agree whether to include it before I proceed — no surprises on the invoice.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">
+          Do you work with any tech stack?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>I'm comfortable with HTML/CSS/JS, React, Vue, Webflow, WordPress, Shopify, and most modern frontend stacks. If your site uses something unusual, mention it when you get in touch and I'll let you know if it's in my range.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">
+          Will I be able to understand and maintain the changes after?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>That's a core commitment. Every change includes inline comments explaining what it does and why. The walkthrough video walks through each change visually. If anything is unclear after handoff, the 30-day follow-up period covers that.</p>
+        </div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">
+          Can I hire you for ongoing maintenance after the project?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <p>Yes. I offer monthly retainer packages for clients who want ongoing monitoring, quick fixes, and performance reporting. Ask about this when you get in touch and we can discuss whether it makes sense for your situation.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="nav-logo"><span style="background:var(--accent2)"></span>WebPolish</a>
+      <p>Last-mile website polish and launch preparation. Based remotely. Available worldwide.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Pages</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Find me</h4>
+      <ul>
+        <li><a href="#">Freelancer Profile</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="contact.html">hello@webpolish.dev</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 WebPolish — All rights reserved</p>
+    <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
